@@ -1,57 +1,29 @@
-# SmartShrimp Backend
+# SmartShrimp Web Portal
 
 > Farm Operations Management and Technical Consulting System for Shrimp Farms
 
-The SmartShrimp REST API serves the web portal and mobile app.
+The SmartShrimp web portal is the workspace for administrators and aquaculture experts.
 
 ## Features
 
-- Manage accounts, farm personnel, farms, ponds, and production cycles.
-- Record water quality, shrimp health, daily operations, inventory movements, and harvests.
-- Coordinate disease cases and the preparation, approval, and execution of production and treatment protocols.
-- Provide dashboards, scheduled reminders, and notifications. Integrate with separate services for image-based disease assessment and document-based assistance.
+- **Administrators** manage accounts and the reference documents used by the SmartShrimp assistant, and monitor system activity.
+- **Experts** review assigned production cycles, water quality, and shrimp health records. They manage disease cases and communicate with technicians.
+- **Protocol authoring** lets experts manage templates, propose materials, submit production and treatment protocols for approval, and review execution records.
 
 ## Technology
 
-**Node.js · Express · Prisma · PostgreSQL (Supabase) · Redis · Socket.IO**
+**React · Vite · React Router · Ant Design · Tailwind CSS**
 
 ## Getting started
 
-### Local development
-
-Use Node.js 22 or later and a PostgreSQL database with the SmartShrimp schema already installed.
-
-In `.env`, set `NODE_ENV=development`, `DATABASE_URL`, `JWT_ACCESS_SECRET`, and `JWT_REFRESH_SECRET`. Set `WEB_BASE_URL` and `CORS_ORIGIN` when using a different web origin. Keep credentials in your local environment.
+Use Node.js 22.12 or later and a running SmartShrimp Backend. Set `VITE_API_BASE_URL` in `.env` if the API is served at an address other than `http://localhost:3000/api/v1`. The backend must allow the portal's origin when it differs from the defaults.
 
 ```sh
 npm ci
-npx prisma generate
 npm run dev
 ```
 
-### Docker Compose
-
-Use Docker Compose 2.30 or later. In `.env.container`, set the database connection, JWT secrets, `WEB_BASE_URL`, and `CORS_ORIGIN`.
-
-Compose starts the API and separate Redis instances for caching and rate limiting. PostgreSQL runs outside the stack.
-
-```sh
-docker compose config --quiet
-docker compose up --build -d --wait
-```
-
-## API reference
-
-The default address is `http://localhost:3000`.
-
-| Path        | Purpose                        |
-| ----------- | ------------------------------ |
-| `/api/v1`   | REST API prefix                |
-| `/api-docs` | Swagger UI                     |
-| `/health`   | HTTP liveness                  |
-| `/ready`    | Startup and database readiness |
-
-Run `npm run lint` to check the backend source.
+Vite serves the portal at `http://localhost:5173` by default. Use `npm run lint` to check the source and `npm run build` to create a production bundle in `dist/`.
 
 ## Project team
 
